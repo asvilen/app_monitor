@@ -1,0 +1,10 @@
+groups:
+  - name: latency
+    rules:
+      - alert: ProbeDurationOverThreshold
+        expr: probe_duration_seconds > 0.3
+        labels:
+          severity: warning
+        annotations:
+          summary: "Probe duration took more than 0.3 seconds"
+          description: "The page https://homies-webapp-22701.azurewebsites.net/ is taking too long to respond."
